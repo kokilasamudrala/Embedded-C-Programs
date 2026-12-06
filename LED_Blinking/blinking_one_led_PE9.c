@@ -1,0 +1,31 @@
+#include<stdint.h>
+#define RCC_AHBENR (*(volatile uint32_t *)0x40021014)
+#define GPIOE_MODER (*(volatile uint32_t *)0x48001000)
+#define GPIOE_ODR (*(volatile uint32_t *)0x48001014)
+
+void delay(uint32_t ms)
+{
+	uint32_t i;
+	for(i=0;i<ms;i++)
+	{
+		;
+	}
+}
+
+int main(void)
+{
+	RCC_AHBENR |=(1<<21);
+	GPIOE_MODER &= ~(3<<18);
+	GPIOE_MODER |=(1<<18);
+
+	while(1)
+	{
+		GPIOE_ODR |=(1<<9);
+		delay(500000);
+		GPIOE_ODR &=~(1<<9);
+		delay(500000);
+
+	}
+
+}
+
